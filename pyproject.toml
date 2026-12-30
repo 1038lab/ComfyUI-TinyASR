@@ -1,0 +1,17 @@
+[project]
+name = "ComfyUI-TinyASR"
+description = "A lightweight ComfyUI custom node pack for TinyASR that adds CPU-only multilingual speech-to-text and timestamped subtitle generation with on-demand language packs."
+version = "1.0.0"
+license = {file = "LICENSE"}
+
+dependencies = [
+    "huggingface-hub",
+]
+
+[project.urls]
+Repository = "https://github.com/1038lab/ComfyUI-TinyASR"
+
+[tool.comfy]
+PublisherId = "ailab"
+DisplayName = "ComfyUI-TinyASR"
+Icon = ""
