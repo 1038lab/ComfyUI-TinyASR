@@ -28,7 +28,7 @@ Connect any `AUDIO` input (`RecordAudio`, `LoadAudio`, or TTS/video audio), and 
 
 | Task / Goal | How to Wire It | Notes |
 |---|---|---|
-| **Live voice dictation to text** | `RecordAudio` → `ASR (TinyASR)` → `PreviewAny` / Prompt | Speak directly into your microphone and feed `TEXT` into downstream nodes with 0 VRAM overhead. |
+| **Voice recording to text** | `RecordAudio` → `ASR (TinyASR)` → `PreviewAny` / Prompt | Record with your microphone, transcribe on demand, and feed `TEXT` into downstream nodes with 0 VRAM overhead. |
 | **Generate SRT / TXT subtitles for audio or video** | `LoadAudio` → `Subtitle (TinyASR)` → `PreviewAny` | Set `output_format` to `srt` or `txt` to save timestamped subtitle files automatically. |
 | **Multilingual transcription without pre-downloading GBs** | Leave `language` on `auto` | Detects across 74 spoken languages (94 variants in 38 packs) and downloads only the pack you need. |
 
@@ -71,7 +71,7 @@ Transcription with sentence grouping, timestamps, and optional file export.
 
 ## Recommended Settings
 
-- **Live voice input**: `RecordAudio` → `ASR (TinyASR)` with `language: auto`, `beam: 4`, `unload_models: false` while iterating.
+- **Voice recording input**: `RecordAudio` → `ASR (TinyASR)` with `language: auto`, `beam: 4`, `unload_models: false` while iterating.
 - **English / European subtitles**: `output_format: srt`, `max_gap_sec: 0.6`, `max_chars: 80`.
 - **Chinese / Japanese / Korean subtitles**: Set `max_chars` to `24–28` for shorter, single-line cues.
 - **Custom names or jargon**: Add comma-separated phrases in `hints` (e.g. `AILab, TinyASR, ComfyUI`).
@@ -120,12 +120,12 @@ ComfyUI/models/tinyasr/
 | Hardware & VRAM | **CPU only (0 GB VRAM)** | GPU (several GB VRAM) |
 | Download size | **30–40 MB per language pack** | Multi-GB model checkpoints |
 | Language coverage | **94 variants (38 packs)** | Major languages + high-accuracy Chinese |
-| Key strength | Lightweight zero-VRAM transcription, live mic dictation, quick subtitles | Highest accuracy on noisy audio & long-form forced alignment |
+| Key strength | Lightweight zero-VRAM transcription, voice recording to text, quick subtitles | Highest accuracy on noisy audio & long-form forced alignment |
 
 ## Example Workflows
 
 - [`example_workflows/ComfyUI-TinyASR.json`](example_workflows/ComfyUI-TinyASR.json): Includes two ready-to-run groups:
-  1. `RecordAudio` → `ASR (TinyASR)` → `PreviewAny` (live speech-to-text)
+  1. `RecordAudio` → `ASR (TinyASR)` → `PreviewAny` (voice recording to text)
   2. `LoadAudio` (`jfk.flac`) → `Subtitle (TinyASR)` → `PreviewAny` (subtitle preview + SRT export)
 - Sample audio: [`example_workflows/jfk.flac`](example_workflows/jfk.flac) (copy to `ComfyUI/input/` or pick your own audio file).
 
@@ -146,7 +146,7 @@ Restart ComfyUI after installation.
 
 ### Supported Platforms
 - **Windows (x64)**: Prebuilt runtime included — works out of the box.
-- **Linux (x64, Ubuntu 22.04+ / glibc 2.35+)**: Prebuilt runtime included — works out of the box.
+- **Linux (x64, Ubuntu 22.04+ / glibc 2.34+)**: Prebuilt runtime included — works out of the box.
 - **macOS / ARM64**: Prebuilt binaries are not bundled yet.
 
 ## License & Acknowledgments

@@ -28,7 +28,7 @@
 
 | 使用场景 | 推荐连线方式 | 说明 |
 |---|---|---|
-| **麦克风实时语音转文字 / 提示词** | `RecordAudio` → `ASR (TinyASR)` → `PreviewAny` / 提示词节点 | 零显存占用，边跑生图/生视频边语音输入。 |
+| **麦克风录音转文字 / 提示词** | `RecordAudio` → `ASR (TinyASR)` → `PreviewAny` / 提示词节点 | 零显存占用，录完即转，可直接接到提示词节点。 |
 | **给音频或视频生成 SRT / TXT 字幕** | `LoadAudio` → `Subtitle (TinyASR)` → `PreviewAny` | 将 `output_format` 设为 `srt` 或 `txt` 即可自动保存字幕文件。 |
 | **多语种按需离线转写** | `language` 保持 `auto` | 自动识别 74 种口语（共 38 个包、94 种变体），只下载实际用到的语言包。 |
 
@@ -71,7 +71,7 @@
 
 ## Recommended Settings
 
-- **实时语音输入**：`RecordAudio` → `ASR (TinyASR)`，`language: auto`、`beam: 4`，连续使用时可关闭 `unload_models`。
+- **麦克风录音输入**：`RecordAudio` → `ASR (TinyASR)`，`language: auto`、`beam: 4`，连续使用时可关闭 `unload_models`。
 - **英文 / 欧语字幕**：`output_format: srt`、`max_gap_sec: 0.6`、`max_chars: 80`。
 - **中文 / 日文 / 韩文字幕**：将 `max_chars` 调为 `24–28`，单行显示更紧凑自然。
 - **专有名词纠偏**：在 `hints` 中填入逗号分隔的词条（如 `AILab, TinyASR, ComfyUI`）。
@@ -120,12 +120,12 @@ ComfyUI/models/tinyasr/
 | 硬件与显存 | **纯 CPU（0 GB 显存）** | GPU（需数 GB 显存） |
 | 下载体积 | **每语言包 30–40 MB** | 数 GB 模型权重 |
 | 语言覆盖 | **94 种变体（38 个包）** | 主流语种 + 高精度中文 |
-| 适用场景 | 零显存轻量转写、实时语音输入、快速字幕导出 | 嘈杂音频高精度转写、长音频词级强制对齐 |
+| 适用场景 | 零显存轻量转写、麦克风录音转文字、快速字幕导出 | 嘈杂音频高精度转写、长音频词级强制对齐 |
 
 ## Example Workflows
 
 - [`example_workflows/ComfyUI-TinyASR.json`](example_workflows/ComfyUI-TinyASR.json)：内置两组即开即用流程：
-  1. `RecordAudio` → `ASR (TinyASR)` → `PreviewAny`（实时录音转写）
+  1. `RecordAudio` → `ASR (TinyASR)` → `PreviewAny`（麦克风录音转写）
   2. `LoadAudio`（`jfk.flac`）→ `Subtitle (TinyASR)` → `PreviewAny`（字幕预览与 SRT 导出）
 - 示例音频：[`example_workflows/jfk.flac`](example_workflows/jfk.flac)（复制到 `ComfyUI/input/` 或替换为自己的音频）。
 
@@ -146,7 +146,7 @@ pip install -r requirements.txt
 
 ### 支持的系统平台
 - **Windows (x64)**：已内置预编译运行库，开箱即用。
-- **Linux (x64，Ubuntu 22.04+ / glibc 2.35+)**：已内置预编译运行库，开箱即用。
+- **Linux (x64，Ubuntu 22.04+ / glibc 2.34+)**：已内置预编译运行库，开箱即用。
 - **macOS / ARM64**：暂未内置预编译库。
 
 ## License & Acknowledgments
