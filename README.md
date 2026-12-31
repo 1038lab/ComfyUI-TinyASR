@@ -22,6 +22,7 @@ Connect any `AUDIO` input (`RecordAudio`, `LoadAudio`, or TTS/video audio), and 
 
 ## News & Updates
 
+- **2026/12/31**: Update ComfyUI-TinyASR to **v1.0.1** ( [update.md](update.md#v101-20261231) ) — Added 7-language ComfyUI UI localization, automatic re-download for corrupted model files, and a multi-clip batch audio warning.
 - **2026/12/30**: Update ComfyUI-TinyASR to **v1.0.0** ( [update.md](update.md#v100-20261230) ) — Initial release with `ASR (TinyASR)` and `Subtitle (TinyASR)` nodes.
 
 ## What You Can Accomplish

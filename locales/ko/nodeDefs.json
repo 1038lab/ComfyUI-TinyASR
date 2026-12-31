@@ -1,0 +1,115 @@
+{
+  "AILab_TinyASR": {
+    "display_name": "음성 인식 (TinyASR)",
+    "description": "자동 언어 감지 및 30-40 MB 온디맨드 언어 팩을 지원하는 CPU 전용 다국어 음성-텍스트 변환 노드입니다.",
+    "inputs": {
+      "audio": {
+        "name": "오디오",
+        "tooltip": "변환할 오디오 입력 (모든 샘플레이트를 16 kHz 모노로 자동 변환)."
+      },
+      "language": {
+        "name": "언어",
+        "tooltip": "언어를 직접 지정하거나 자동 감지를 사용합니다. 각 언어별 30-40 MB 경량 팩이 처음 사용 시 다운로드됩니다."
+      },
+      "language_pack": {
+        "name": "언어 팩",
+        "tooltip": "여러 팩에 포함된 언어에서 특정 팩을 지정할 때 사용합니다 (기본값: auto)."
+      },
+      "beam": {
+        "name": "빔 너비 (Beam)",
+        "tooltip": "정확도와 속도 균형: 4 = 기본 균형 모드, 1 = 가장 빠른 그리디 디코딩."
+      },
+      "hints": {
+        "name": "힌트 키워드",
+        "tooltip": "인식 정확도를 높이기 위한 고유명사, 브랜드명, 전문 용어 (쉼표로 구분)."
+      },
+      "unload_models": {
+        "name": "모델 언로드",
+        "tooltip": "추론 후 메모리에 캐시된 언어 팩과 언어 감지기를 해제합니다."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "텍스트",
+        "tooltip": "변환된 텍스트"
+      }
+    }
+  },
+  "AILab_TinyASRSubtitle": {
+    "display_name": "자막 생성 (TinyASR)",
+    "description": "타임스탬프 자막 분할 및 TXT / SRT 내보내기를 지원하는 CPU 전용 자막 생성 노드입니다.",
+    "inputs": {
+      "audio": {
+        "name": "오디오",
+        "tooltip": "자막을 생성할 오디오 입력 (16 kHz 모노로 자동 변환)."
+      },
+      "language": {
+        "name": "언어",
+        "tooltip": "언어를 지정하거나 자동 감지를 사용합니다."
+      },
+      "language_pack": {
+        "name": "언어 팩",
+        "tooltip": "사용할 언어 팩을 선택적으로 지정합니다 (기본값: auto)."
+      },
+      "beam": {
+        "name": "빔 너비 (Beam)",
+        "tooltip": "정확도와 속도 균형: 4 = 기본, 1 = 가장 빠름."
+      },
+      "hints": {
+        "name": "힌트 키워드",
+        "tooltip": "인식 정확도를 높이기 위한 고유명사나 전문 용어 (쉼표로 구분)."
+      },
+      "output_format": {
+        "name": "저장 형식",
+        "tooltip": "디스크에 저장할 파일 형식만 제어합니다 (노드 자막 출력은 유지됨).",
+        "options": {
+          "none": "저장 안 함",
+          "txt": "TXT",
+          "srt": "SRT"
+        }
+      },
+      "output_path": {
+        "name": "저장 경로",
+        "tooltip": "출력 파일 또는 폴더 경로 (상대 경로는 ComfyUI output 기준). 비워 두면 기본 폴더에 저장됩니다."
+      },
+      "split_mode": {
+        "name": "분할 모드",
+        "tooltip": "자막 줄 나누기 전략입니다. 문장부호 + 무음 + 글자 수 조합이 가장 자연스럽습니다.",
+        "options": {
+          "split_by_punctuation_or_pause_or_length": "문장부호 + 무음 + 글자 수",
+          "split_by_punctuation_or_pause": "문장부호 + 무음",
+          "split_by_punctuation_or_length": "문장부호 + 글자 수",
+          "split_by_punctuation": "문장부호만",
+          "split_by_pause": "무음만",
+          "split_by_length": "글자 수만"
+        }
+      },
+      "max_gap_sec": {
+        "name": "최대 무음 간격 (초)",
+        "tooltip": "무음 분할 사용 시 새 자막으로 분리할 최대 침묵 간격(초)."
+      },
+      "max_chars": {
+        "name": "최대 글자 수",
+        "tooltip": "자막 한 줄당 권장 최대 글자 수 (0 = 제한 없음, 한국어 권장 24-28)."
+      },
+      "unload_models": {
+        "name": "모델 언로드",
+        "tooltip": "추론 후 메모리에 캐시된 언어 팩과 언어 감지기를 해제합니다."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "텍스트",
+        "tooltip": "변환된 텍스트"
+      },
+      "1": {
+        "name": "자막",
+        "tooltip": "타임스탬프가 포함된 자막"
+      },
+      "2": {
+        "name": "출력 경로",
+        "tooltip": "저장된 자막 파일 경로 (저장 안 함 시 비어 있음)"
+      }
+    }
+  }
+}

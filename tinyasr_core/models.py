@@ -55,20 +55,32 @@ def _download_archive(name: str, base: Path, repo_id: str, log) -> Path:
         return Path(path)
 
 
-def ensure_model(name: str, models_root: str | Path | None = None, repo_id: str = HF_REPO_ID, log=None) -> Path:
+def ensure_model(
+    name: str,
+    models_root: str | Path | None = None,
+    repo_id: str = HF_REPO_ID,
+    log=None,
+    force: bool = False,
+) -> Path:
     logf = log or (lambda message: print(f"[TinyASR] {message}", flush=True))
     base = get_models_dir(models_root)
     dest = base / name
-    if dest.exists() and dest.stat().st_size > 0:
+    if not force and dest.exists() and dest.stat().st_size > 0:
         return dest
 
     with _DOWNLOAD_LOCK:
-        if dest.exists() and dest.stat().st_size > 0:
+        if not force and dest.exists() and dest.stat().st_size > 0:
             return dest
         base.mkdir(parents=True, exist_ok=True)
 
         archive = base / (name + ".gz")
-        if archive.exists() and archive.stat().st_size > 0:
+        if force:
+            for stale in (dest, archive):
+                try:
+                    stale.unlink()
+                except OSError:
+                    pass
+        elif archive.exists() and archive.stat().st_size > 0:
             logf(f"Extracting cached {archive.name}")
             try:
                 _extract_gzip(archive, dest)

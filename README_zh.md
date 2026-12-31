@@ -22,6 +22,7 @@
 
 ## News & Updates
 
+- **2026/12/31**：ComfyUI-TinyASR 更新至 **v1.0.1**（ [update.md](update.md#v101-20261231) ）—— 新增 7 种语言 ComfyUI 界面本地化、模型文件损坏自动重下修复以及多段音频 Batch 警告提示。
 - **2026/12/30**：ComfyUI-TinyASR 更新至 **v1.0.0**（ [update.md](update.md#v100-20261230) ）—— 首发 `ASR (TinyASR)` 与 `Subtitle (TinyASR)` 两个节点。
 
 ## What You Can Accomplish

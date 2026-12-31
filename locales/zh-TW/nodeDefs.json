@@ -1,0 +1,115 @@
+{
+  "AILab_TinyASR": {
+    "display_name": "語音辨識 (TinyASR)",
+    "description": "純 CPU 多語種語音轉文字節點，支援自動語種偵測與 30-40 MB 按需下載語言包。",
+    "inputs": {
+      "audio": {
+        "name": "音訊",
+        "tooltip": "要轉寫的音訊輸入（任意取樣率，自動轉為 16 kHz 單聲道）。"
+      },
+      "language": {
+        "name": "語言",
+        "tooltip": "手動指定語種或自動偵測。每種語言使用獨立的 30-40 MB INT4 語言包，首次使用時按需下載。"
+      },
+      "language_pack": {
+        "name": "語言包",
+        "tooltip": "選用的語言包覆蓋；當同一語種存在於多個包中時可手動指定，預設 auto 自動挑選最佳語言包。"
+      },
+      "beam": {
+        "name": "束寬 (Beam)",
+        "tooltip": "解碼精度與速度權衡：4 為預設均衡精度，1 為最快極速解碼。"
+      },
+      "hints": {
+        "name": "提示詞",
+        "tooltip": "選用的上下文熱詞（人名、品牌、專業術語，逗號分隔），用於提升辨識準確率。"
+      },
+      "unload_models": {
+        "name": "卸載模型",
+        "tooltip": "推論完成後釋放記憶體中快取的語言包與語種偵測器。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "文字",
+        "tooltip": "轉寫後的純文字"
+      }
+    }
+  },
+  "AILab_TinyASRSubtitle": {
+    "display_name": "字幕生成 (TinyASR)",
+    "description": "純 CPU 語音轉字幕節點，支援智慧斷句時間軸與 TXT / SRT 匯出。",
+    "inputs": {
+      "audio": {
+        "name": "音訊",
+        "tooltip": "要轉寫成字幕的音訊輸入（任意取樣率，自動轉為 16 kHz 單聲道）。"
+      },
+      "language": {
+        "name": "語言",
+        "tooltip": "手動指定語種或自動偵測。"
+      },
+      "language_pack": {
+        "name": "語言包",
+        "tooltip": "選用的語言包覆蓋，預設 auto 自動挑選最佳語言包。"
+      },
+      "beam": {
+        "name": "束寬 (Beam)",
+        "tooltip": "解碼精度與速度權衡：4 為預設均衡精度，1 為最快極速解碼。"
+      },
+      "hints": {
+        "name": "提示詞",
+        "tooltip": "選用的上下文熱詞（人名、品牌、專業術語，逗號分隔），用於提升辨識準確率。"
+      },
+      "output_format": {
+        "name": "匯出格式",
+        "tooltip": "僅控制寫入磁碟的檔案格式，不影響節點字幕輸出。",
+        "options": {
+          "none": "不儲存",
+          "txt": "TXT",
+          "srt": "SRT"
+        }
+      },
+      "output_path": {
+        "name": "儲存路徑",
+        "tooltip": "選用的輸出檔案或目錄路徑（相對路徑基於 ComfyUI output 目錄）；留空則儲存至預設資料夾。"
+      },
+      "split_mode": {
+        "name": "斷句模式",
+        "tooltip": "字幕分行策略，預設同時結合標點、停頓與行長以產生自然可讀的字幕。",
+        "options": {
+          "split_by_punctuation_or_pause_or_length": "標點 + 停頓 + 長度",
+          "split_by_punctuation_or_pause": "標點 + 停頓",
+          "split_by_punctuation_or_length": "標點 + 長度",
+          "split_by_punctuation": "僅依標點",
+          "split_by_pause": "僅依停頓",
+          "split_by_length": "僅依長度"
+        }
+      },
+      "max_gap_sec": {
+        "name": "最大停頓 (秒)",
+        "tooltip": "啟用停頓斷句時，觸發新字幕條的最大靜音間隔（秒）。"
+      },
+      "max_chars": {
+        "name": "單行字數上限",
+        "tooltip": "每條字幕的軟字元上限（0 表示不限制；中文建議 24-28）。"
+      },
+      "unload_models": {
+        "name": "卸載模型",
+        "tooltip": "推論完成後釋放記憶體中快取的語言包與語種偵測器。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "文字",
+        "tooltip": "轉寫後的純文字"
+      },
+      "1": {
+        "name": "字幕",
+        "tooltip": "含時間軸的字幕行"
+      },
+      "2": {
+        "name": "檔案路徑",
+        "tooltip": "匯出的字幕檔案路徑（不儲存時為空）"
+      }
+    }
+  }
+}

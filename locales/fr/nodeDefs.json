@@ -1,0 +1,115 @@
+{
+  "AILab_TinyASR": {
+    "display_name": "ASR (TinyASR)",
+    "description": "Transcription vocale multilingue sur CPU uniquement, avec détection automatique de la langue et packs de 30 à 40 Mo à la demande.",
+    "inputs": {
+      "audio": {
+        "name": "Audio",
+        "tooltip": "Entrée audio à transcrire (convertie automatiquement en mono 16 kHz)."
+      },
+      "language": {
+        "name": "Langue",
+        "tooltip": "Forcez une langue ou laissez la détection automatique. Chaque langue télécharge son pack léger de 30 à 40 Mo à la première utilisation."
+      },
+      "language_pack": {
+        "name": "Pack de langue",
+        "tooltip": "Remplacement optionnel du pack si une langue existe dans plusieurs packs ('auto' choisit le meilleur pack)."
+      },
+      "beam": {
+        "name": "Largeur de faisceau (Beam)",
+        "tooltip": "Compromis précision / vitesse : 4 = équilibré (par défaut), 1 = décodage le plus rapide."
+      },
+      "hints": {
+        "name": "Mots-clés",
+        "tooltip": "Noms, marques ou termes techniques optionnels (séparés par des virgules) pour améliorer la reconnaissance."
+      },
+      "unload_models": {
+        "name": "Décharger les modèles",
+        "tooltip": "Libère les packs de langue et le détecteur de la RAM après l'inférence."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "TEXTE",
+        "tooltip": "Texte transcrit"
+      }
+    }
+  },
+  "AILab_TinyASRSubtitle": {
+    "display_name": "Sous-titres (TinyASR)",
+    "description": "Transcription CPU avec découpage intelligent des sous-titres horodatés et export TXT / SRT.",
+    "inputs": {
+      "audio": {
+        "name": "Audio",
+        "tooltip": "Entrée audio à convertir en sous-titres (convertie automatiquement en mono 16 kHz)."
+      },
+      "language": {
+        "name": "Langue",
+        "tooltip": "Forcez une langue ou laissez la détection automatique."
+      },
+      "language_pack": {
+        "name": "Pack de langue",
+        "tooltip": "Remplacement optionnel du pack de langue ('auto' par défaut)."
+      },
+      "beam": {
+        "name": "Largeur de faisceau (Beam)",
+        "tooltip": "4 = précision équilibrée, 1 = décodage le plus rapide."
+      },
+      "hints": {
+        "name": "Mots-clés",
+        "tooltip": "Noms ou termes optionnels (séparés par des virgules) pour guider la transcription."
+      },
+      "output_format": {
+        "name": "Format d'export",
+        "tooltip": "Contrôle uniquement le format enregistré sur disque (ne modifie pas la sortie du nœud).",
+        "options": {
+          "none": "Aucun",
+          "txt": "TXT",
+          "srt": "SRT"
+        }
+      },
+      "output_path": {
+        "name": "Chemin de sortie",
+        "tooltip": "Chemin de fichier ou dossier optionnel (relatif au dossier output de ComfyUI). Laissez vide pour le dossier par défaut."
+      },
+      "split_mode": {
+        "name": "Mode de découpage",
+        "tooltip": "Stratégie de découpage des sous-titres. Ponctuation + pause + longueur offre le meilleur équilibre.",
+        "options": {
+          "split_by_punctuation_or_pause_or_length": "Ponctuation + Pause + Longueur",
+          "split_by_punctuation_or_pause": "Ponctuation + Pause",
+          "split_by_punctuation_or_length": "Ponctuation + Longueur",
+          "split_by_punctuation": "Ponctuation uniquement",
+          "split_by_pause": "Pause uniquement",
+          "split_by_length": "Longueur uniquement"
+        }
+      },
+      "max_gap_sec": {
+        "name": "Pause max (sec)",
+        "tooltip": "Durée maximale de silence (en secondes) déclenchant un nouveau sous-titre."
+      },
+      "max_chars": {
+        "name": "Caractères max",
+        "tooltip": "Limite souple de caractères par sous-titre (0 = aucune limite)."
+      },
+      "unload_models": {
+        "name": "Décharger les modèles",
+        "tooltip": "Libère les packs de langue et le détecteur de la RAM après l'inférence."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "TEXTE",
+        "tooltip": "Texte transcrit"
+      },
+      "1": {
+        "name": "SOUS-TITRES",
+        "tooltip": "Lignes de sous-titres horodatées"
+      },
+      "2": {
+        "name": "CHEMIN",
+        "tooltip": "Chemin du fichier de sous-titres enregistré (vide si aucun)"
+      }
+    }
+  }
+}

@@ -89,7 +89,7 @@ def resample(wave: np.ndarray, src_sr: int, dst_sr: int) -> np.ndarray:
     return np.interp(x_new, x_old, wave).astype(np.float32)
 
 
-def normalize_audio(audio, target_sr: int = SR) -> Optional[np.ndarray]:
+def normalize_audio(audio, target_sr: int = SR, log=None) -> Optional[np.ndarray]:
     if audio is None or not isinstance(audio, dict):
         return None
     waveform = audio.get("waveform")
@@ -102,6 +102,12 @@ def normalize_audio(audio, target_sr: int = SR) -> Optional[np.ndarray]:
         else:
             wave = np.asarray(waveform, dtype=np.float32)
         if wave.ndim == 3:
+            if wave.shape[0] > 1:
+                msg = f"Warning: Batch of {wave.shape[0]} audio clips received; transcribing the first clip only."
+                if log is not None:
+                    log(msg)
+                else:
+                    print(f"{_LOG_PREFIX} {msg}", flush=True)
             wave = wave[0]
         if wave.ndim == 2:
             if wave.shape[0] <= 8 and wave.shape[1] > wave.shape[0]:

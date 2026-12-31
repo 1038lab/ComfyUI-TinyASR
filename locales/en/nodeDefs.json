@@ -1,0 +1,115 @@
+{
+  "AILab_TinyASR": {
+    "display_name": "ASR (TinyASR)",
+    "description": "CPU-only multilingual speech-to-text transcription with automatic language detection and 30-40 MB on-demand language packs.",
+    "inputs": {
+      "audio": {
+        "name": "Audio",
+        "tooltip": "Audio input to transcribe (any sample rate; converted to 16 kHz mono)."
+      },
+      "language": {
+        "name": "Language",
+        "tooltip": "Force a language or let tinylid auto-detect it. Each language uses its own 30-40 MB INT4 language pack, downloaded on first use."
+      },
+      "language_pack": {
+        "name": "Language Pack",
+        "tooltip": "Optional language pack override when a language exists in several packs (e.g. 'fa' for Persian instead of 'en-fa'). 'auto' picks the best pack for the language."
+      },
+      "beam": {
+        "name": "Beam",
+        "tooltip": "Beam width of the full-context pass: 4 = balanced accuracy (default), 1 = fastest greedy decoding."
+      },
+      "hints": {
+        "name": "Hints",
+        "tooltip": "Optional context biasing text (names, brands, jargon) to improve recognition."
+      },
+      "unload_models": {
+        "name": "Unload Models",
+        "tooltip": "Unload cached language packs and the language detector after inference."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "TEXT",
+        "tooltip": "Transcribed text"
+      }
+    }
+  },
+  "AILab_TinyASRSubtitle": {
+    "display_name": "Subtitle (TinyASR)",
+    "description": "CPU-only speech-to-text with smart timestamped subtitle grouping and optional TXT / SRT export.",
+    "inputs": {
+      "audio": {
+        "name": "Audio",
+        "tooltip": "Audio input to transcribe (any sample rate; converted to 16 kHz mono)."
+      },
+      "language": {
+        "name": "Language",
+        "tooltip": "Force a language or let tinylid auto-detect it."
+      },
+      "language_pack": {
+        "name": "Language Pack",
+        "tooltip": "Optional language pack override when a language exists in several packs. 'auto' picks the best pack for the language."
+      },
+      "beam": {
+        "name": "Beam",
+        "tooltip": "Beam width of the full-context pass: 4 = balanced accuracy (default), 1 = fastest greedy decoding."
+      },
+      "hints": {
+        "name": "Hints",
+        "tooltip": "Optional context biasing text (names, brands, jargon) to improve recognition."
+      },
+      "output_format": {
+        "name": "Output Format",
+        "tooltip": "File save format only (does not change the subtitle output).",
+        "options": {
+          "none": "None",
+          "txt": "TXT",
+          "srt": "SRT"
+        }
+      },
+      "output_path": {
+        "name": "Output Path",
+        "tooltip": "Optional output file path (relative goes to ComfyUI output). Leave empty to save into the default folder."
+      },
+      "split_mode": {
+        "name": "Split Mode",
+        "tooltip": "Sentence splitting strategy for subtitle cues. Punctuation + pause + length gives balanced, readable subtitles.",
+        "options": {
+          "split_by_punctuation_or_pause_or_length": "Punctuation + Pause + Length",
+          "split_by_punctuation_or_pause": "Punctuation + Pause",
+          "split_by_punctuation_or_length": "Punctuation + Length",
+          "split_by_punctuation": "Punctuation Only",
+          "split_by_pause": "Pause Only",
+          "split_by_length": "Length Only"
+        }
+      },
+      "max_gap_sec": {
+        "name": "Max Gap (sec)",
+        "tooltip": "Max silence gap (seconds) that still splits a subtitle cue when pause splitting is enabled."
+      },
+      "max_chars": {
+        "name": "Max Chars",
+        "tooltip": "Soft max characters per cue (0 = no limit)."
+      },
+      "unload_models": {
+        "name": "Unload Models",
+        "tooltip": "Unload cached language packs and the language detector after inference."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "TEXT",
+        "tooltip": "Transcribed text"
+      },
+      "1": {
+        "name": "SUBTITLES",
+        "tooltip": "Timestamped subtitle lines"
+      },
+      "2": {
+        "name": "OUTPUT_PATH",
+        "tooltip": "Saved subtitle file path (empty when output_format is none)"
+      }
+    }
+  }
+}

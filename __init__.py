@@ -2,7 +2,7 @@ from pathlib import Path
 import importlib
 
 __repo_name__ = "ComfyUI-TinyASR"
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 current_dir = Path(__file__).parent
 nodes_dir = current_dir / "py"

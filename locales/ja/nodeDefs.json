@@ -1,0 +1,115 @@
+{
+  "AILab_TinyASR": {
+    "display_name": "音声認識 (TinyASR)",
+    "description": "自動言語検出と 30-40 MB オンデマンド言語パックを備えた CPU 専用多言語文字起こしノード。",
+    "inputs": {
+      "audio": {
+        "name": "音声",
+        "tooltip": "文字起こしする音声入力（任意のサンプルレートを 16 kHz モノラルに自動変換）。"
+      },
+      "language": {
+        "name": "言語",
+        "tooltip": "言語を指定するか自動検出を使用します。各言語は 30-40 MB の軽量パックを初回のみダウンロードします。"
+      },
+      "language_pack": {
+        "name": "言語パック",
+        "tooltip": "複数パックに含まれる言語で特定のパックを強制指定する場合に使用します（通常は auto）。"
+      },
+      "beam": {
+        "name": "ビーム幅",
+        "tooltip": "精度と速度のバランス：4 = 標準（推奨）、1 = 最速の貪欲デコード。"
+      },
+      "hints": {
+        "name": "ヒント語句",
+        "tooltip": "固有名詞や専門用語（カンマ区切り）を指定して認識精度を向上させます。"
+      },
+      "unload_models": {
+        "name": "モデルを解放",
+        "tooltip": "推論後にメモリ上の言語パックと言語検出器を解放します。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "テキスト",
+        "tooltip": "文字起こし結果のテキスト"
+      }
+    }
+  },
+  "AILab_TinyASRSubtitle": {
+    "display_name": "字幕生成 (TinyASR)",
+    "description": "タイムスタンプ付き字幕分割と TXT / SRT 出力を備えた CPU 専用字幕生成ノード。",
+    "inputs": {
+      "audio": {
+        "name": "音声",
+        "tooltip": "字幕を生成する音声入力（16 kHz モノラルに自動変換）。"
+      },
+      "language": {
+        "name": "言語",
+        "tooltip": "言語を指定するか自動検出を使用します。"
+      },
+      "language_pack": {
+        "name": "言語パック",
+        "tooltip": "使用する言語パックを任意で上書きします（通常は auto）。"
+      },
+      "beam": {
+        "name": "ビーム幅",
+        "tooltip": "精度と速度のバランス：4 = 標準、1 = 最速デコード。"
+      },
+      "hints": {
+        "name": "ヒント語句",
+        "tooltip": "固有名詞や専門用語（カンマ区切り）を指定して認識精度を向上させます。"
+      },
+      "output_format": {
+        "name": "保存形式",
+        "tooltip": "ファイル保存形式のみを制御します（ノードの字幕出力は変わりません）。",
+        "options": {
+          "none": "保存しない",
+          "txt": "TXT",
+          "srt": "SRT"
+        }
+      },
+      "output_path": {
+        "name": "保存先パス",
+        "tooltip": "出力ファイルまたはフォルダのパス（相対パスは ComfyUI output 基準）。空欄で既定フォルダに保存。"
+      },
+      "split_mode": {
+        "name": "分割モード",
+        "tooltip": "字幕キューの分割方式。句読点 + 無音 + 文字数が最もバランス良く分割されます。",
+        "options": {
+          "split_by_punctuation_or_pause_or_length": "句読点 + 無音 + 文字数",
+          "split_by_punctuation_or_pause": "句読点 + 無音",
+          "split_by_punctuation_or_length": "句読点 + 文字数",
+          "split_by_punctuation": "句読点のみ",
+          "split_by_pause": "無音のみ",
+          "split_by_length": "文字数のみ"
+        }
+      },
+      "max_gap_sec": {
+        "name": "最大無音間隔 (秒)",
+        "tooltip": "無音分割が有効な場合に新しい字幕へ区切る無音時間（秒）。"
+      },
+      "max_chars": {
+        "name": "最大文字数",
+        "tooltip": "1 字幕あたりの目安文字数上限（0 で無制限、日本語は 24-28 推奨）。"
+      },
+      "unload_models": {
+        "name": "モデルを解放",
+        "tooltip": "推論後にメモリ上の言語パックと言語検出器を解放します。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "テキスト",
+        "tooltip": "文字起こし結果のテキスト"
+      },
+      "1": {
+        "name": "字幕",
+        "tooltip": "タイムスタンプ付き字幕テキスト"
+      },
+      "2": {
+        "name": "出力パス",
+        "tooltip": "保存された字幕ファイルのパス（未保存時は空）"
+      }
+    }
+  }
+}

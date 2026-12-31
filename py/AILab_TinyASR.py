@@ -45,7 +45,7 @@ class AILab_TinyASR:
         unload_models=True,
     ):
         log = section_log("ASR")
-        pcm = normalize_audio(audio)
+        pcm = normalize_audio(audio, log=log)
         if pcm is None or pcm.size == 0:
             log("Error: Invalid or missing audio input.")
             return ("",)

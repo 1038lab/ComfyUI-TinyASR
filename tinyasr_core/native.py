@@ -229,13 +229,30 @@ def _get_pack(pack_key: str, log: Optional[Callable[[str], None]] = None) -> _Lo
             str(asr).encode("utf-8"), str(vad).encode("utf-8"), _err_ptr(err), len(err)
         )
         if not ptr:
-            raise TinyAsrError(f"Failed to load language pack '{pack_key}': {_err_text(err) or 'unknown error'}")
+            logf(f"Language pack '{pack_key}' failed to load ({_err_text(err) or 'unknown error'}); re-downloading...")
+            asr = ensure_model(pack_key + ".tzf", log=logf, force=True)
+            vad = ensure_model("silero_vad.onnx", log=logf, force=True)
+            err.value = b""
+            ptr = lib.tinyasr_load_file(
+                str(asr).encode("utf-8"), str(vad).encode("utf-8"), _err_ptr(err), len(err)
+            )
+            if not ptr:
+                raise TinyAsrError(f"Failed to load language pack '{pack_key}': {_err_text(err) or 'unknown error'}")
 
         if para is not None:
             err.value = b""
             ok = lib.tinyasr_set_para_file(ptr, str(para).encode("utf-8"), _err_ptr(err), len(err))
             if not ok:
-                logf(f"Warning: tinypar model was not loaded: {_err_text(err)}")
+                logf(f"tinypar model failed to load ({_err_text(err)}); re-downloading...")
+                try:
+                    para = ensure_model("tinypar.tpar", log=logf, force=True)
+                    err.value = b""
+                    ok = lib.tinyasr_set_para_file(ptr, str(para).encode("utf-8"), _err_ptr(err), len(err))
+                except Exception as exc:
+                    logf(f"Warning: tinypar re-download failed ({exc}); paragraph splitting disabled")
+                    ok = 1
+                if not ok:
+                    logf(f"Warning: tinypar model was not loaded: {_err_text(err)}")
 
         threads = _resolve_threads()
         lib.tinyasr_set_threads(ptr, threads)
@@ -271,14 +288,26 @@ def _get_lid(logf: Callable[[str], None]) -> int:
         buf = ctypes.create_string_buffer(data, len(data))
         lid = lib.tinylid_load(ctypes.cast(buf, c_void_p), len(data))
         if not lid:
-            raise TinyAsrError("Failed to load language identification model (tinylid.bin)")
+            logf("tinylid.bin failed to load; re-downloading...")
+            lid_file = ensure_model("tinylid.bin", log=logf, force=True)
+            data = lid_file.read_bytes()
+            buf = ctypes.create_string_buffer(data, len(data))
+            lid = lib.tinylid_load(ctypes.cast(buf, c_void_p), len(data))
+            if not lid:
+                raise TinyAsrError("Failed to load language identification model (tinylid.bin)")
 
         vad_data = vad_file.read_bytes()
         vbuf = ctypes.create_string_buffer(vad_data, len(vad_data))
         rc = int(lib.tinylid_set_vad(lid, ctypes.cast(vbuf, c_void_p), len(vad_data)))
         if rc != 0:
-            lib.tinylid_free(lid)
-            raise TinyAsrError("Failed to bind silero_vad.onnx to tinylid")
+            logf("silero_vad.onnx failed to bind to tinylid; re-downloading...")
+            vad_file = ensure_model("silero_vad.onnx", log=logf, force=True)
+            vad_data = vad_file.read_bytes()
+            vbuf = ctypes.create_string_buffer(vad_data, len(vad_data))
+            rc = int(lib.tinylid_set_vad(lid, ctypes.cast(vbuf, c_void_p), len(vad_data)))
+            if rc != 0:
+                lib.tinylid_free(lid)
+                raise TinyAsrError("Failed to bind silero_vad.onnx to tinylid")
         try:
             lib.tinylid_set_threads(lid, _resolve_threads())
         except Exception:

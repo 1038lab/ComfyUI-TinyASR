@@ -56,7 +56,7 @@ class AILab_TinyASRSubtitle:
         unload_models=True,
     ):
         log = section_log("Subtitle")
-        pcm = normalize_audio(audio)
+        pcm = normalize_audio(audio, log=log)
         if pcm is None or pcm.size == 0:
             log("Error: Invalid or missing audio input.")
             return ("", "", "")

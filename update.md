@@ -1,5 +1,11 @@
 # ComfyUI-TinyASR Update Log
 
+## V1.0.1 (2026/12/31)
+### Localization & Reliability Improvements
+- **7-Language UI Support**: Added official ComfyUI localization (`en`, `zh`, `zh-TW`, `ja`, `ko`, `fr`, `ru`) covering node titles, descriptions, parameter labels, tooltips, dropdown options, and output names.
+- **Automatic Corrupted Model Recovery**: If a cached language pack or helper model file fails to load (for example after an interrupted write), the node now automatically re-downloads a fresh copy and retries once.
+- **Batch Audio Warning**: Added a clear console warning when a multi-clip audio batch (`batch > 1`) is connected, noting that only the first clip is transcribed.
+
 ## V1.0.0 (2026/12/30)
 ### Initial Release
 - **Two Dedicated Nodes**: Added `ASR (TinyASR)` for fast speech-to-text transcription and `Subtitle (TinyASR)` for timestamped subtitle generation with built-in `.srt` / `.txt` export.
