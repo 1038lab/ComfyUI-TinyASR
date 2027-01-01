@@ -1,0 +1,75 @@
+name: Build macOS Native Libraries
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    runs-on: macos-14
+    steps:
+      - name: Install Rust targets
+        run: |
+          rustup update stable
+          rustup default stable
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
+      - name: Fetch pinned dkaraush/tinyasr source
+        run: |
+          mkdir -p tinyasr-src
+          cd tinyasr-src
+          git init -q
+          git remote add origin https://github.com/dkaraush/tinyasr.git
+          git sparse-checkout init --no-cone
+          git sparse-checkout set --no-cone /Cargo.toml /src/ /include/ /README.md /LICENSE
+          git fetch --depth 1 --filter=blob:none origin c2e03f26442ab2e4b9e14c3919a85eede2f86d84
+          git checkout -q --detach FETCH_HEAD
+
+      - name: Enable cdylib crate-type
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          p = Path("tinyasr-src/Cargo.toml")
+          t = p.read_text(encoding="utf-8")
+          m = re.search(r"crate-type\s*=\s*\[([^\]]*)\]", t)
+          assert m, "No crate-type in Cargo.toml"
+          kinds = re.findall(r'"([^"]+)"', m.group(1))
+          if "cdylib" not in kinds:
+              kinds.append("cdylib")
+          rep = "crate-type = [" + ", ".join(f'"{k}"' for k in kinds) + "]"
+          p.write_text(t[:m.start()] + rep + t[m.end():], encoding="utf-8")
+          PY
+
+      - name: Build macOS arm64 & x64 dylibs
+        env:
+          MACOSX_DEPLOYMENT_TARGET: "11.0"
+          CARGO_TERM_COLOR: never
+        run: |
+          cd tinyasr-src
+          cargo build --release --features c-api --target aarch64-apple-darwin
+          cargo build --release --features c-api --target x86_64-apple-darwin
+          mkdir -p ../dist/macos-arm64 ../dist/macos-x64
+          cp target/aarch64-apple-darwin/release/libtinyasr.dylib ../dist/macos-arm64/libtinyasr.dylib
+          cp target/x86_64-apple-darwin/release/libtinyasr.dylib ../dist/macos-x64/libtinyasr.dylib
+          install_name_tool -id @rpath/libtinyasr.dylib ../dist/macos-arm64/libtinyasr.dylib
+          install_name_tool -id @rpath/libtinyasr.dylib ../dist/macos-x64/libtinyasr.dylib
+
+      - name: Verify dylibs (architecture, deps, and ABI version)
+        run: |
+          file dist/macos-arm64/libtinyasr.dylib dist/macos-x64/libtinyasr.dylib
+          otool -L dist/macos-arm64/libtinyasr.dylib
+          otool -L dist/macos-x64/libtinyasr.dylib
+          python3 - <<'PY'
+          import ctypes
+          lib = ctypes.CDLL("dist/macos-arm64/libtinyasr.dylib")
+          lib.tinyasr_version.restype = ctypes.c_uint32
+          v = lib.tinyasr_version()
+          print("tinyasr_version =", v)
+          assert v == 10, f"Unexpected API version: {v}"
+          PY
+
+      - name: Upload macOS dylibs
+        uses: actions/upload-artifact@v4
+        with:
+          name: tinyasr-macos-dylibs
+          path: dist/
